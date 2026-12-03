@@ -1,0 +1,32 @@
+# Validates every listing and package. Runs on pull requests (including
+# ones opened by Stitchy's future "Submit an Extension" flow) and on main.
+# It only reads files: nothing from a submission is executed.
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Self-tests
+        run: python3 -I -m unittest discover -s tools
+      - name: Validate listings and packages
+        if: github.event_name == 'pull_request'
+        run: python3 -I tools/store.py validate --base "origin/${{ github.base_ref }}"
+      - name: Validate main
+        if: github.event_name == 'push'
+        run: python3 -I tools/store.py validate

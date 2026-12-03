@@ -1,0 +1,19 @@
+{
+  "name": "Stitchy Store",
+  "repository": "https://github.com/heystitchy/stitchy-store",
+  "downloadBase": "https://raw.githubusercontent.com/heystitchy/stitchy-store/main/",
+  "officialAuthors": ["kebabmario"],
+  "categories": [
+    {"id": "news", "name": "News"},
+    {"id": "science", "name": "Science & Space"},
+    {"id": "developer", "name": "Developer"},
+    {"id": "productivity", "name": "Productivity"},
+    {"id": "finance", "name": "Finance"},
+    {"id": "sports", "name": "Sports"},
+    {"id": "weather", "name": "Weather"},
+    {"id": "entertainment", "name": "Entertainment"},
+    {"id": "utilities", "name": "Utilities"},
+    {"id": "lifestyle", "name": "Lifestyle"}
+  ],
+  "featured": []
+}

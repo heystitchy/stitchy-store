@@ -1,0 +1,3809 @@
+{
+  "exported" : "2026-12-03T09:12:11Z",
+  "extension" : {
+    "automations" : [
+
+    ],
+    "created" : "2026-11-25T13:32:13Z",
+    "dataSource" : {
+      "auth" : "none",
+      "authName" : "X-API-Key",
+      "headers" : [
+
+      ],
+      "method" : "GET",
+      "query" : [
+
+      ],
+      "refreshSeconds" : 1800,
+      "url" : "https:\/\/hacker-news.firebaseio.com\/v0\/topstories.json"
+    },
+    "enabled" : true,
+    "extraSources" : [
+      {
+        "id" : "D34D0FE9-6C6E-4F7F-8DDA-6636BBE09C3E",
+        "name" : "hn",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hacker-news.firebaseio.com\/v0\/item\/{[0]}.json"
+        }
+      },
+      {
+        "id" : "92646724-FF88-47BB-9349-A125DA515143",
+        "name" : "front",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "777DD61C-7428-4F14-AC3D-1ADD7222B32F",
+              "key" : "tags",
+              "value" : "front_page"
+            },
+            {
+              "id" : "67F342C5-FD49-48BF-A039-8D3AC7477B8B",
+              "key" : "hitsPerPage",
+              "value" : "12"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hn.algolia.com\/api\/v1\/search"
+        }
+      },
+      {
+        "id" : "C83EF0E1-FDB9-43CD-B878-9C0B655646F9",
+        "name" : "ars",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/feeds.arstechnica.com\/arstechnica\/index"
+        }
+      },
+      {
+        "id" : "43683FAD-C01A-43A4-8E53-2792C53E6FF4",
+        "name" : "verge",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/www.theverge.com\/rss\/index.xml"
+        }
+      },
+      {
+        "id" : "FE665A5C-F686-4B38-94AC-1B4D9C8CE3EB",
+        "name" : "ghnew",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "EE06AA94-A2E5-4945-9937-321EAB033F5F",
+              "key" : "q",
+              "value" : "created:>{@now|date-7}"
+            },
+            {
+              "id" : "07F5683C-ABD1-4146-94A5-BE2909AF4820",
+              "key" : "sort",
+              "value" : "stars"
+            },
+            {
+              "id" : "1F518217-C79F-4316-B8DF-DFC835085971",
+              "key" : "order",
+              "value" : "desc"
+            },
+            {
+              "id" : "39F6393A-EBE9-4168-9D25-54E37EC55D4C",
+              "key" : "per_page",
+              "value" : "4"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/api.github.com\/search\/repositories"
+        }
+      },
+      {
+        "id" : "26E677A8-703A-461A-931E-4A6A7EA043ED",
+        "name" : "ghactive",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "7DC4AC75-B8F6-4230-9D7D-806EF23F7065",
+              "key" : "q",
+              "value" : "stars:>20000 pushed:>{@now|date-1}"
+            },
+            {
+              "id" : "6372BFD1-50A9-46C1-B7C2-782A2BAF3B18",
+              "key" : "sort",
+              "value" : "updated"
+            },
+            {
+              "id" : "A2BF34EB-A300-4117-B48A-26283E518776",
+              "key" : "per_page",
+              "value" : "1"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/api.github.com\/search\/repositories"
+        }
+      },
+      {
+        "id" : "6B2A1ED3-07B0-4E38-BED2-E5582DBFC9AB",
+        "name" : "ghrel",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "DE29F81D-6DAF-4852-B9CB-326B68F1B5A0",
+              "key" : "per_page",
+              "value" : "1"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/api.github.com\/repos\/{$ghactive.items[0].owner.login}\/{$ghactive.items[0].name}\/releases"
+        }
+      },
+      {
+        "id" : "22B68770-13AA-4F5D-8E95-CC5394A6BB5A",
+        "name" : "ai",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "F8060FDF-7652-462D-9B84-E9B5A10B7C0B",
+              "key" : "query",
+              "value" : "AI LLM GPT OpenAI Anthropic Gemini Claude model agents"
+            },
+            {
+              "id" : "A6922FC2-494E-4D69-9A65-0D21E2A18218",
+              "key" : "optionalWords",
+              "value" : "AI LLM GPT OpenAI Anthropic Gemini Claude model agents"
+            },
+            {
+              "id" : "FB35C46A-0094-4D9A-AE6B-C9AB38B5F3D3",
+              "key" : "restrictSearchableAttributes",
+              "value" : "title"
+            },
+            {
+              "id" : "9CB7DC84-2692-47E7-9B1D-94DE5DAA95BE",
+              "key" : "tags",
+              "value" : "story"
+            },
+            {
+              "id" : "AA0CE871-6B2B-4586-AEF0-0EE6756418A9",
+              "key" : "numericFilters",
+              "value" : "created_at_i>{@now|unix-2},points>25"
+            },
+            {
+              "id" : "B84F5940-71E7-482E-A41D-4E4CA327B8E8",
+              "key" : "hitsPerPage",
+              "value" : "3"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hn.algolia.com\/api\/v1\/search"
+        }
+      },
+      {
+        "id" : "7276470D-10B0-4BF8-89AF-7999334CE575",
+        "name" : "dev",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "80E8AB91-1081-4D92-B663-62C738648094",
+              "key" : "query",
+              "value" : "programming language compiler Rust Python JavaScript TypeScript Go Swift framework database developer API"
+            },
+            {
+              "id" : "B1943A24-DF67-4046-A952-5348F2420185",
+              "key" : "optionalWords",
+              "value" : "programming language compiler Rust Python JavaScript TypeScript Go Swift framework database developer API"
+            },
+            {
+              "id" : "BAF6FA6F-D213-4003-8B44-EDA8F1F0F747",
+              "key" : "restrictSearchableAttributes",
+              "value" : "title"
+            },
+            {
+              "id" : "31DD14EE-9483-436C-B4EC-6B3B46493919",
+              "key" : "tags",
+              "value" : "story"
+            },
+            {
+              "id" : "5977A25D-8147-4D75-931F-899C5D42BAAE",
+              "key" : "numericFilters",
+              "value" : "created_at_i>{@now|unix-2},points>25"
+            },
+            {
+              "id" : "40E430A5-4C37-4AB3-9B73-C180CB413BE6",
+              "key" : "hitsPerPage",
+              "value" : "3"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hn.algolia.com\/api\/v1\/search"
+        }
+      },
+      {
+        "id" : "A5D658FA-78F3-4EAC-B5F5-ACCC8B611315",
+        "name" : "hw",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "2C022107-E122-48B3-BFE6-B57BE8F8413C",
+              "key" : "query",
+              "value" : "chip CPU GPU Nvidia AMD Intel Apple Silicon ARM RISC-V hardware laptop semiconductor"
+            },
+            {
+              "id" : "E736CAE3-A852-4B45-AD28-6B2698380353",
+              "key" : "optionalWords",
+              "value" : "chip CPU GPU Nvidia AMD Intel Apple Silicon ARM RISC-V hardware laptop semiconductor"
+            },
+            {
+              "id" : "CE8E8513-D9A0-44AA-843E-D6511AB9870A",
+              "key" : "restrictSearchableAttributes",
+              "value" : "title"
+            },
+            {
+              "id" : "5D67A024-21A7-45B2-802C-CDEB77F6D97E",
+              "key" : "tags",
+              "value" : "story"
+            },
+            {
+              "id" : "968D4668-1832-4F33-87A4-9C66504323DA",
+              "key" : "numericFilters",
+              "value" : "created_at_i>{@now|unix-2},points>25"
+            },
+            {
+              "id" : "6250A8A1-0C20-4C68-A238-48D2C80ED5DE",
+              "key" : "hitsPerPage",
+              "value" : "3"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hn.algolia.com\/api\/v1\/search"
+        }
+      },
+      {
+        "id" : "39ECCFD3-A881-4024-84D9-544A0C9EE553",
+        "name" : "sec",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "3CF37FF6-4F0D-436E-A5FF-18F5BBED74BA",
+              "key" : "query",
+              "value" : "security vulnerability exploit breach CVE malware ransomware hacked backdoor"
+            },
+            {
+              "id" : "CADABFA7-45A1-4518-88F6-924C8292AA69",
+              "key" : "optionalWords",
+              "value" : "security vulnerability exploit breach CVE malware ransomware hacked backdoor"
+            },
+            {
+              "id" : "5CB97AE5-6C9D-44FB-A245-3851ED707F0C",
+              "key" : "restrictSearchableAttributes",
+              "value" : "title"
+            },
+            {
+              "id" : "96AC3B06-75C5-4BA8-BF25-FB90718C422F",
+              "key" : "tags",
+              "value" : "story"
+            },
+            {
+              "id" : "5BAFD5E1-3D5B-4BC4-9E30-3034D5D1A11F",
+              "key" : "numericFilters",
+              "value" : "created_at_i>{@now|unix-2},points>25"
+            },
+            {
+              "id" : "2530624B-CA1C-46BF-B1DD-06FEACFE76BD",
+              "key" : "hitsPerPage",
+              "value" : "3"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hn.algolia.com\/api\/v1\/search"
+        }
+      },
+      {
+        "id" : "20DDE3C5-69DC-4414-BFBE-6B066D7347F3",
+        "name" : "oss",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "620DA75B-EF78-4E7C-9862-528E15B13911",
+              "key" : "query",
+              "value" : "open-source opensource GitHub Linux self-hosted license released"
+            },
+            {
+              "id" : "13B2288D-9426-43F8-984D-437E6C6E76BF",
+              "key" : "optionalWords",
+              "value" : "open-source opensource GitHub Linux self-hosted license released"
+            },
+            {
+              "id" : "CAFF744B-A9AB-47F1-9C2A-45EE5B4F0DC5",
+              "key" : "restrictSearchableAttributes",
+              "value" : "title"
+            },
+            {
+              "id" : "300335D7-D48C-45B6-B3C0-70175D330298",
+              "key" : "tags",
+              "value" : "story"
+            },
+            {
+              "id" : "6F1D978C-2994-47EF-8CDB-897917686BA3",
+              "key" : "numericFilters",
+              "value" : "created_at_i>{@now|unix-2},points>25"
+            },
+            {
+              "id" : "0DD876B0-F0B5-4AC6-A31E-C55EB19E7382",
+              "key" : "hitsPerPage",
+              "value" : "3"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/hn.algolia.com\/api\/v1\/search"
+        }
+      }
+    ],
+    "formatVersion" : 2,
+    "icon" : "antenna.radiowaves.left.and.right",
+    "id" : "778BBC44-EA96-4B59-A2C3-55C66994EC85",
+    "modified" : "2026-11-26T06:06:00Z",
+    "name" : "Tech Radar",
+    "root" : {
+      "axis" : "vertical",
+      "children" : [
+        {
+          "axis" : "horizontal",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "C26B9ED1-BFAF-4A47-AFEE-23D8FF762172",
+              "invert" : false,
+              "kind" : "icon",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "textColor" : "#64D2FF",
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "antenna.radiowaves.left.and.right",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "639601D5-3036-414A-B5E0-1A160DB563A2",
+              "invert" : false,
+              "kind" : "heading",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 16,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "Tech Radar"
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "6DDB6940-9437-4649-BE26-14C79EFF81E5",
+              "invert" : false,
+              "kind" : "text",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "trailing",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 10,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "textColor" : "#8E8E93",
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "HN · GitHub · Ars Technica · The Verge"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "C36D45A5-7912-4C34-A47E-1632F1C54AD0",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 7,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "horizontal",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "binding" : "$ars.rss.channel.item[0].media:content.@url ?? $ars.rss.channel.item[0].media:content[0].@url ?? $ars.rss.channel.item[0].media:thumbnail.@url ?? $ars.rss.channel.item[0].content:encoded.#image ?? $ars.rss.channel.item[0].description.#image",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "12790CD1-3AFC-4478-930A-600CEFAF17F9",
+              "invert" : false,
+              "kind" : "image",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 12,
+                "design" : "standard",
+                "fontSize" : 13,
+                "height" : 96,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular",
+                "width" : 132
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "binding" : "$ars.rss.channel.item[0].category[0] ?? $ars.rss.channel.item[0].category",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "391F0A24-9022-49C0-9760-F315A60D1EF3",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#64D2FF",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$ars.rss.channel.item[0].title",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "FECEB874-9DDA-415D-BA88-81DB5D2CCA50",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 15,
+                    "hidden" : false,
+                    "lineLimit" : 3,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$ars.rss.channel.item[0].description",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "51E4D6B5-FEDE-4006-90D5-99A0FA4B9865",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 11,
+                    "hidden" : false,
+                    "lineLimit" : 2,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#C7C7CC",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                },
+                {
+                  "axis" : "horizontal",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "063ADB9B-077E-4FC4-A377-A506CC194D6A",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "semibold"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "Ars Technica"
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$ars.rss.channel.item[0].dc:creator",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "C0A8F693-9916-4EFB-B448-214F9D170BF6",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "lineLimit" : 1,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "· {value}"
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$ars.rss.channel.item[0].pubDate",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "relative",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "81814211-AFCE-40A9-9010-4A33BD41D1CC",
+                      "invert" : false,
+                      "kind" : "date",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "6BD3B85B-9137-47B1-9367-68F78FE99EA0",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "12E1BAF3-1E7D-42B8-AA4B-24591CD43AB3",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 3,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "E9D19D1B-EA7A-4F9C-8692-ED826669FB2B",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "{$ars.rss.channel.item[0].link}",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 12,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "786967AB-C9A8-4C64-B0C1-713EDF398D0E",
+          "invert" : false,
+          "kind" : "divider",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderColor" : "#2C2C2E",
+            "borderWidth" : 0.5,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "horizontal",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "5B6CD380-91F2-4411-9BA3-E6CDC0DFE1D9",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "#1 ON HACKER NEWS"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$hn.title",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "9F6D74BF-6411-40D2-8097-EAAF3DD29C53",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 12.5,
+                    "hidden" : false,
+                    "lineLimit" : 2,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "semibold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                },
+                {
+                  "axis" : "horizontal",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$hn.score",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "5AC8FE47-DC2C-4E87-ADD2-E20B052DAED0",
+                      "invert" : false,
+                      "kind" : "number",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "regular"
+                      },
+                      "suffix" : " points",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$hn.descendants",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "0A20E3AF-8015-4864-BD96-B0B9D5AC4231",
+                      "invert" : false,
+                      "kind" : "number",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "· ",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "regular"
+                      },
+                      "suffix" : " comments",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$hn.by",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "C0A3A1F1-4AC4-412D-ABDC-6EBB54BDA629",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "· {value}"
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$hn.time",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "relative",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "2A1BE0BA-A6B4-4BA6-B980-9A1D71EAC487",
+                      "invert" : false,
+                      "kind" : "date",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "0585E972-7DDC-408A-8841-9F71E194A8B2",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "1C95FA4B-9208-4994-A380-FA156E4EF712",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "{$hn.url}",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 2,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "binding" : "$hn.id",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "E11FD249-C559-4352-BD37-3AD30EFF37A0",
+              "invert" : false,
+              "kind" : "button",
+              "linkURL" : "https:\/\/news.ycombinator.com\/item?id={value}",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "accentColor" : "#0A84FF",
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 11,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "Discuss"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "E2C03D23-CFEB-4D06-B15A-1160886B6B25",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 10,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "81D92C81-4BB1-4AF6-8EA7-D356B2ACAF7A",
+          "invert" : false,
+          "kind" : "divider",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderColor" : "#2C2C2E",
+            "borderWidth" : 0.5,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "03AAA11C-6960-4FF2-867C-C507380C7E3E",
+              "invert" : false,
+              "kind" : "text",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 9.5,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "textColor" : "#8E8E93",
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "LATEST"
+            },
+            {
+              "axis" : "vertical",
+              "binding" : "Hacker News = $front.hits, Ars Technica = $ars.rss.channel.item, The Verge = $verge.feed.entry",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "binding" : "title",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "33F8C68C-8011-4AD5-8E62-C67D7B7C0256",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 12,
+                        "hidden" : false,
+                        "lineLimit" : 2,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "medium"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "{value}"
+                    },
+                    {
+                      "axis" : "horizontal",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "@source",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "17ED4C29-FB2D-4BC2-AF4B-1C8F4FE713AB",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#64D2FF",
+                            "weight" : "semibold"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "category[0].@term ?? category.@term ?? category[0] ?? category",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "1039EAEB-384D-46CA-BE32-0210DEF8F5FF",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "lineLimit" : 1,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "points",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "A418267D-2EC4-4078-84C6-0D8A4D94A57A",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : " pts",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "created_at ?? pubDate ?? published ?? updated",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "relative",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "D17B5D30-B0E6-4D76-A739-A9B1A84F0863",
+                          "invert" : false,
+                          "kind" : "date",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "85E8E7EF-C2EB-4A0B-A53B-A57E0CE9BE50",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 5,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "432A6775-73C0-40DB-AA81-3F0723D2613A",
+                      "invert" : false,
+                      "kind" : "divider",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderColor" : "#2C2C2E",
+                        "borderWidth" : 0.5,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "DEBB7916-18F9-4255-BBDF-9B7C2A6B1165",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "{url ?? link[0].@href ?? link.@href ?? link}",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 2,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "title",
+              "id" : "7D899C06-B90A-4AC6-8C2B-9278C50085F1",
+              "invert" : false,
+              "kind" : "list",
+              "linkURL" : "",
+              "maxItems" : 10,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "created_at ?? pubDate ?? published ?? updated",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 7,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "No stories right now"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "C12D3A2A-91EA-4FBC-9C87-8AFF1C38765C",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 6,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "8DF4C554-BE44-4928-893E-EF1282EABD0D",
+              "invert" : false,
+              "kind" : "text",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 9.5,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "textColor" : "#8E8E93",
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "GITHUB RADAR · NEW THIS WEEK"
+            },
+            {
+              "axis" : "vertical",
+              "binding" : "$ghnew.items",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+                    {
+                      "axis" : "horizontal",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "full_name",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "20D1A10A-0AB9-408F-81FA-F78391C80FF9",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "monospaced",
+                            "fontSize" : 12,
+                            "hidden" : false,
+                            "lineLimit" : 1,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "semibold"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "43C4BE89-E0BB-41A4-B8B0-F783A67950AC",
+                          "invert" : false,
+                          "kind" : "icon",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#FFD60A",
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "stargazers_count",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "03F7FBF1-9303-4C4B-A90B-D1883E26DE61",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "rounded",
+                            "fontSize" : 10.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "medium"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "2A560D35-2601-4891-A58A-C23D4AA1ACFC",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 6,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "description",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "6088608C-C059-4F49-8EFD-887E4204B890",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10.5,
+                        "hidden" : false,
+                        "lineLimit" : 2,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#C7C7CC",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "{value}"
+                    },
+                    {
+                      "axis" : "horizontal",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "language",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "0006B8F4-C9FD-4CA7-88EC-36ACABECDAD1",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#64D2FF",
+                            "weight" : "semibold"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "owner.login",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "EC5CA823-1290-4452-96B0-A983CB32F9C1",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "by {value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "created_at",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "relative",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "D0202E2D-C364-4EFC-A402-3DFD36D7A5A0",
+                          "invert" : false,
+                          "kind" : "date",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "BDA9BC48-66F4-4775-8FA0-FB8E1B8FB9C6",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 5,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "08238831-22C8-4838-BD97-2F4BB1E1AF3D",
+                      "invert" : false,
+                      "kind" : "divider",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderColor" : "#2C2C2E",
+                        "borderWidth" : 0.5,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "B7E4C62B-55BA-458B-B186-D070D70F5ED4",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "{html_url}",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 2,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "FD907640-00AA-44A9-A207-FB38228373CC",
+              "invert" : false,
+              "kind" : "list",
+              "linkURL" : "",
+              "maxItems" : 4,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 7,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "GitHub is quiet (or rate-limited) right now"
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "0658AE54-1A4A-4DA1-8224-249E8B129C6D",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "LATEST RELEASE · ACTIVE POPULAR REPO"
+                },
+                {
+                  "axis" : "horizontal",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$ghactive.items[0].full_name",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "1437C8FF-A06B-42A8-8CF9-6708E485F039",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "monospaced",
+                        "fontSize" : 12,
+                        "hidden" : false,
+                        "lineLimit" : 1,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "semibold"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "{value}"
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$ghrel[0].tag_name",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "8DDF1F71-9359-4D15-B585-E2F5DC965B72",
+                      "invert" : false,
+                      "kind" : "status",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "accentColor" : "#0A84FF",
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "No published release"
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "2D3D5D73-05F3-4000-B944-7DF6BE6D2D2B",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 6,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$ghrel[0].published_at",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "relative",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "3042A6C4-2962-4072-BCB0-B79A1B0590EA",
+                  "invert" : false,
+                  "kind" : "date",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$ghrel[0].body",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "8E35F7EB-A7F0-4C41-9CDB-0DBF1BC6FA3C",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 10,
+                    "hidden" : false,
+                    "lineLimit" : 3,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "1756199B-62E6-42CE-9D54-6EE83E3E30B0",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "{$ghrel[0].html_url}",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 2,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "B7B02CD6-C4B9-41AD-8020-7616A5EF68D3",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 6,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "F97FFE2D-CD88-43AB-9382-ABBF3D79081A",
+          "invert" : false,
+          "kind" : "divider",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderColor" : "#2C2C2E",
+            "borderWidth" : 0.5,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "5726DE86-4A6C-4A5D-874D-6842D2E7480D",
+          "invert" : false,
+          "kind" : "text",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 9.5,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "textColor" : "#8E8E93",
+            "weight" : "bold"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : "BY TOPIC"
+        },
+        {
+          "axis" : "grid",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "9E69B3D2-6A01-4A12-9A4E-F90054AF7598",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "AI"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$ai.hits",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "title",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "69A57F41-23D3-4672-BE46-B8624CE61485",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 11,
+                            "hidden" : false,
+                            "lineLimit" : 2,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "points",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "A55CEF4D-6E8E-46C4-B363-E7523A0CC9BB",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : " pts",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "E0EF0FB3-A19F-46CA-9A32-1E9F4DEB440B",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "{url}",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 1,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "6F04C09A-C764-43E9-BA50-D90BE697232A",
+                  "invert" : false,
+                  "kind" : "list",
+                  "linkURL" : "",
+                  "maxItems" : 3,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "Nothing new"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "92807161-731C-480D-A402-77F1906C4939",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "D7A6DE51-4C47-4A2A-AEA5-912A1ECBEA99",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "DEVELOPMENT"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$dev.hits",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "title",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "5A1B3127-9EEC-4171-9899-FBB90C362A7F",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 11,
+                            "hidden" : false,
+                            "lineLimit" : 2,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "points",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "6C82C3D1-B019-40BA-B112-5A18900C6680",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : " pts",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "A0BC64D2-68DA-4D8A-81C5-7C523C064208",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "{url}",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 1,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "BE7DDB00-C806-4BF3-AF33-B6BB441E5997",
+                  "invert" : false,
+                  "kind" : "list",
+                  "linkURL" : "",
+                  "maxItems" : 3,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "Nothing new"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "5408F33A-9763-458C-AACD-F265A1F4A7C1",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "25ECD485-2958-49C6-AAF0-E6F83087E8D9",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "HARDWARE"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$hw.hits",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "title",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "EA67B341-9B99-4F8E-B868-E2C48D9FA09D",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 11,
+                            "hidden" : false,
+                            "lineLimit" : 2,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "points",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "269DE171-90F0-4D86-9E4E-0D1739BFE1C6",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : " pts",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "F31BA640-3069-4F5C-9142-78BA00920090",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "{url}",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 1,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "7F9F9607-B544-4469-B23F-2EF9384674AF",
+                  "invert" : false,
+                  "kind" : "list",
+                  "linkURL" : "",
+                  "maxItems" : 3,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "Nothing new"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "E6A8AFB8-A0F4-4789-A968-397F63C5D73E",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "2A624FCC-9368-47C4-8633-193EB45DC5C3",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "SECURITY"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$sec.hits",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "title",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "65DE41F6-1F99-42A7-8499-BD0036BE49D9",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 11,
+                            "hidden" : false,
+                            "lineLimit" : 2,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "points",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "05A23388-9FC2-4CBA-A4D5-4CF37DA48656",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : " pts",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "65B8B3A6-3D40-4DE7-A37A-9535CAD3D9A7",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "{url}",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 1,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "533D438A-4152-48E6-B8E0-EFC693966E34",
+                  "invert" : false,
+                  "kind" : "list",
+                  "linkURL" : "",
+                  "maxItems" : 3,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "Nothing new"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "179649D3-89BB-45C5-B0B3-F670D183D25A",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "0E6CBD24-9111-4AFE-B2F2-0A7FB707D312",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "OPEN SOURCE"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "$oss.hits",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "title",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "628C5E77-0DD5-4B29-9CB7-4166521DE21D",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 11,
+                            "hidden" : false,
+                            "lineLimit" : 2,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "points",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "E35CA003-7AEA-4E4D-BC21-14504055A4CB",
+                          "invert" : false,
+                          "kind" : "number",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 9.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : " pts",
+                          "symbol" : "star.fill",
+                          "text" : ""
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "B67F0624-ADD9-4D3E-B5BB-A5D02F535D24",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "{url}",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 1,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "71909E98-D28A-4F50-B7FD-ECE0C9441417",
+                  "invert" : false,
+                  "kind" : "list",
+                  "linkURL" : "",
+                  "maxItems" : 3,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 5,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "Nothing new"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "55BBFFA0-15FD-4BAB-ACB9-69EB790F7D8A",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "4C2B7ABF-DFBB-4900-AE51-C7B6868E0CE7",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 12,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        }
+      ],
+      "columns" : 2,
+      "dateFormat" : "",
+      "decimals" : 0,
+      "dedupeBy" : "",
+      "id" : "3CA3FB6F-6883-4314-9DA8-1F50E020621A",
+      "invert" : false,
+      "kind" : "container",
+      "linkURL" : "",
+      "maxItems" : 5,
+      "maximum" : 100,
+      "prefix" : "",
+      "sortBy" : "",
+      "statusColors" : {
+
+      },
+      "style" : {
+        "align" : "leading",
+        "backgroundOpacity" : 1,
+        "borderWidth" : 0,
+        "cornerRadius" : 10,
+        "design" : "standard",
+        "fontSize" : 13,
+        "hidden" : false,
+        "padding" : 0,
+        "spacing" : 12,
+        "weight" : "regular"
+      },
+      "suffix" : "",
+      "symbol" : "star.fill",
+      "text" : ""
+    },
+    "summary" : "Hacker News, GitHub and tech RSS in one compact newsroom"
+  },
+  "stitchyExtensionPackage" : 1
+}

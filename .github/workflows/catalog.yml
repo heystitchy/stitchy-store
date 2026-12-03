@@ -1,0 +1,33 @@
+# Rebuilds catalog.json after a merge, so submission PRs never touch
+# (or conflict on) the shared catalog. Commits only catalog.json.
+name: Catalog
+
+on:
+  push:
+    branches: [main]
+    paths: ["extensions/**", "store.json", "tools/store.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -I tools/store.py build
+      - name: Commit catalog.json if it changed
+        run: |
+          git diff --quiet catalog.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "chore(catalog): rebuild catalog.json"
+          git push

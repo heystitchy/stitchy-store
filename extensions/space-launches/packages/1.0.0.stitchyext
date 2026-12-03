@@ -1,0 +1,1851 @@
+{
+  "exported" : "2026-12-03T09:12:11Z",
+  "extension" : {
+    "automations" : [
+      {
+        "conditions" : [
+          {
+            "id" : "98A320F0-B93C-4E8E-907D-4E1762E59587",
+            "op" : "changes",
+            "path" : "results[0].status.abbrev",
+            "value" : ""
+          }
+        ],
+        "cooldownMinutes" : 30,
+        "delivery" : "islandAndNotification",
+        "enabled" : true,
+        "id" : "BDD2A713-6419-4494-9911-A3097BB5F4B8",
+        "matchAll" : true,
+        "message" : "{results[0].launch_service_provider.name} · {results[0].pad.location.name}",
+        "name" : "Launch status changed",
+        "title" : "{results[0].status.abbrev}: {results[0].name}"
+      }
+    ],
+    "created" : "2026-11-25T13:11:12Z",
+    "dataSource" : {
+      "auth" : "none",
+      "authName" : "X-API-Key",
+      "headers" : [
+
+      ],
+      "method" : "GET",
+      "query" : [
+        {
+          "id" : "36DF4980-0D6E-4139-8665-078142BB1D68",
+          "key" : "limit",
+          "value" : "8"
+        },
+        {
+          "id" : "CDF9CC6F-915D-4B66-B69D-6FE49A2C30D9",
+          "key" : "mode",
+          "value" : "normal"
+        }
+      ],
+      "refreshSeconds" : 3600,
+      "url" : "https:\/\/ll.thespacedevs.com\/2.3.0\/launches\/upcoming\/"
+    },
+    "enabled" : true,
+    "extraSources" : [
+      {
+        "id" : "E50ED604-85DF-410A-870B-F52852D3A8FF",
+        "name" : "weather",
+        "source" : {
+          "auth" : "none",
+          "authName" : "X-API-Key",
+          "headers" : [
+
+          ],
+          "method" : "GET",
+          "query" : [
+            {
+              "id" : "20244C72-8C7D-4942-9EE5-5AA175B8B273",
+              "key" : "latitude",
+              "value" : "{results[0].pad.latitude}"
+            },
+            {
+              "id" : "FA58C738-688D-4B3C-A588-1B56BB5DC9F1",
+              "key" : "longitude",
+              "value" : "{results[0].pad.longitude}"
+            },
+            {
+              "id" : "710837BA-CFF6-4103-A4FB-1DD3F1084A48",
+              "key" : "hourly",
+              "value" : "precipitation_probability,cloud_cover,wind_speed_10m"
+            },
+            {
+              "id" : "EFFB721C-DCA3-49A5-AB0C-8517C95CA6E1",
+              "key" : "wind_speed_unit",
+              "value" : "kmh"
+            },
+            {
+              "id" : "698AF4B1-1583-4CEE-A290-1D201EB773D8",
+              "key" : "timezone",
+              "value" : "UTC"
+            },
+            {
+              "id" : "91CC144E-3ACB-4986-B870-04B4ECC27A88",
+              "key" : "start_hour",
+              "value" : "{results[0].net|hour}"
+            },
+            {
+              "id" : "A5D7713B-BAB4-491B-A629-1AEC23D9B64A",
+              "key" : "end_hour",
+              "value" : "{results[0].net|hour}"
+            }
+          ],
+          "refreshSeconds" : 300,
+          "url" : "https:\/\/api.open-meteo.com\/v1\/forecast"
+        }
+      }
+    ],
+    "formatVersion" : 2,
+    "icon" : "stitchy.rocket",
+    "id" : "D2500E9C-A1B0-4796-8837-A30B39E3B80B",
+    "modified" : "2026-11-26T06:01:01Z",
+    "name" : "Space Launches",
+    "root" : {
+      "axis" : "vertical",
+      "children" : [
+        {
+          "axis" : "horizontal",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "708C2C50-A60E-44AB-A8AB-3DC39D041F58",
+              "invert" : false,
+              "kind" : "icon",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 0,
+                "design" : "standard",
+                "fontSize" : 14,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 0,
+                "textColor" : "#64D2FF",
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "paperplane.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "5391CC0C-E84B-4032-9256-274E6E82E2AE",
+              "invert" : false,
+              "kind" : "heading",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 17,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "Next Launch"
+            },
+            {
+              "axis" : "vertical",
+              "binding" : "results[0].status.abbrev",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "32BC3EEA-1726-4FDC-ACC3-2F7E9FAB7601",
+              "invert" : false,
+              "kind" : "status",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+                "Failure" : "red",
+                "Go" : "green",
+                "Hold" : "orange",
+                "In Flight" : "blue",
+                "Partial Failure" : "orange",
+                "Success" : "green",
+                "TBC" : "yellow",
+                "TBD" : "orange"
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 11,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "Unknown"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "F5A2415E-00B9-46AF-B7BF-16878F2DB815",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "F28A87CD-175C-4B01-8071-1EF7047762E7",
+          "invert" : false,
+          "kind" : "divider",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "horizontal",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "binding" : "results[0].image.image_url",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "10A4C506-4A1F-47AB-8363-DF34750A4304",
+              "invert" : false,
+              "kind" : "image",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 18,
+                "design" : "standard",
+                "fontSize" : 13,
+                "height" : 150,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular",
+                "width" : 150
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].name",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "CA57F803-C111-41C4-A6D5-56AAB8018998",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 15,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].launch_service_provider.name",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "768D63A0-B374-467A-BFAD-28EA09F89DAF",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 11,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#AEAEB2",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "by {value}"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].pad.location.name",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "4C18883D-1CCE-4898-9667-A32700D59907",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 10.5,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].net",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "D6B5D8DA-083B-4A39-8039-D4902E91CC80",
+                  "invert" : false,
+                  "kind" : "date",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 11,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#AEAEB2",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "–"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].net",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "6BC72F99-2587-418A-BC47-80A27FFE11B4",
+                  "invert" : false,
+                  "kind" : "countdown",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "rounded",
+                    "fontSize" : 26,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "semibold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "–"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "CE5A32FE-8357-42F5-8CB8-2EE306E7F6EF",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 3,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "50F8DA9E-213D-43FF-80E7-2621D5ED2023",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 14,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "grid",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "B0063C54-40D5-4663-B17D-81A782F62625",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "UPCOMING"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "count",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "7C4054A2-FBFB-481C-B759-9A5A16586CD1",
+                  "invert" : false,
+                  "kind" : "number",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "rounded",
+                    "fontSize" : 20,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "semibold"
+                  },
+                  "suffix" : " launches",
+                  "symbol" : "star.fill",
+                  "text" : "–"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "E4011A15-800F-4501-9D7D-9C3C8E4C3BDA",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "background" : "#FFFFFF",
+                "backgroundOpacity" : 0.07,
+                "borderWidth" : 0,
+                "cornerRadius" : 12,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 10,
+                "spacing" : 2,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "30932935-128C-4578-9C95-B47977241FB2",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 9,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#8E8E93",
+                    "weight" : "bold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "ROCKET"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].rocket.configuration.full_name",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "A60FFA56-1FA7-4F9A-B488-BDFADD278559",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 14,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "semibold"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "{value}"
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "CCC3C4E9-E171-4D07-94EF-74E0CFA1D242",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "background" : "#FFFFFF",
+                "backgroundOpacity" : 0.07,
+                "borderWidth" : 0,
+                "cornerRadius" : 12,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 10,
+                "spacing" : 2,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].pad.name",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "0D12F3DF-0BFF-45FF-A1D7-32097D19DC65",
+                  "invert" : false,
+                  "kind" : "text",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 10,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "textColor" : "#AEAEB2",
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "Pad · {value}"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].pad.total_launch_count",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "F11FD72A-1187-4167-9E77-6B883B5685CB",
+                  "invert" : false,
+                  "kind" : "number",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "rounded",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "semibold"
+                  },
+                  "suffix" : " launches from this pad",
+                  "symbol" : "star.fill",
+                  "text" : "–"
+                },
+                {
+                  "axis" : "vertical",
+                  "binding" : "results[0].pad.total_launch_count",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "9E155BAF-7E06-41F6-B67A-CFD1B229AE89",
+                  "invert" : false,
+                  "kind" : "progress",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 400,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "accentColor" : "#0A84FF",
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "23DF3636-0089-4824-AD02-BAD328B6E9E2",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "background" : "#FFFFFF",
+                "backgroundOpacity" : 0.07,
+                "borderWidth" : 0,
+                "cornerRadius" : 12,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 10,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            },
+            {
+              "axis" : "horizontal",
+              "children" : [
+                {
+                  "axis" : "vertical",
+                  "binding" : "$weather.hourly.precipitation_probability[0]",
+                  "children" : [
+
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "5E310C0C-1A7F-4011-BA7C-5EC1B3597B29",
+                  "invert" : true,
+                  "kind" : "ring",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "accentColor" : "#30D158",
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "height" : 42,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 8,
+                    "weight" : "regular",
+                    "width" : 42
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : "–"
+                },
+                {
+                  "axis" : "vertical",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "FF0D2ED3-1001-40FB-9C71-4C7395DF9F45",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 9,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#8E8E93",
+                        "weight" : "bold"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "WEATHER GO"
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$weather.hourly.cloud_cover[0]",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "9994FAB5-611D-49AE-BB59-985B9640452A",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10.5,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#AEAEB2",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "Clouds {value}%"
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "$weather.hourly.wind_speed_10m[0]",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "9C21D04E-A17B-4B2C-BE7D-339F68D84EC9",
+                      "invert" : false,
+                      "kind" : "text",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10.5,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "textColor" : "#AEAEB2",
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "Wind {value} km\/h"
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "D98215C9-D336-4D76-B1C2-E664D5A900D1",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "backgroundOpacity" : 1,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 0,
+                    "spacing" : 1,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "20405E09-FBD4-467C-B9DB-41608CB11671",
+              "invert" : false,
+              "kind" : "container",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "background" : "#FFFFFF",
+                "backgroundOpacity" : 0.07,
+                "borderWidth" : 0,
+                "cornerRadius" : 12,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 10,
+                "spacing" : 10,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : ""
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "5CC79CA7-3CDA-46D1-B335-5F3F57B3B024",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "680B9127-E5C3-472D-8B01-6613AB09CE9B",
+              "invert" : false,
+              "kind" : "text",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 9,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "textColor" : "#8E8E93",
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "PAD LAUNCH COUNTS · NEXT 8"
+            },
+            {
+              "axis" : "vertical",
+              "binding" : "results",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "E5B52B86-4754-46FA-94EE-4F76B397F077",
+              "invert" : false,
+              "kind" : "chart",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "accentColor" : "#0A84FF",
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "height" : 50,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "pad.total_launch_count"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "76A27EF5-9DB8-40B8-B67A-54FE702EFEA0",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 4,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "2B9886CA-8664-4F67-AB8D-253CAB50E760",
+              "invert" : false,
+              "kind" : "text",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 9,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "textColor" : "#8E8E93",
+                "weight" : "bold"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "COMING UP"
+            },
+            {
+              "axis" : "vertical",
+              "binding" : "results",
+              "children" : [
+                {
+                  "axis" : "horizontal",
+                  "children" : [
+                    {
+                      "axis" : "vertical",
+                      "binding" : "image.thumbnail_url",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "B83D5C4A-876C-48A2-8EB4-1414941CCF5F",
+                      "invert" : false,
+                      "kind" : "image",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 9,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "height" : 44,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "regular",
+                        "width" : 44
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "children" : [
+                        {
+                          "axis" : "vertical",
+                          "binding" : "name",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "A3856E4B-4095-44FF-8BAF-257889B267B2",
+                          "invert" : false,
+                          "kind" : "text",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 11.5,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "weight" : "semibold"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "{value}"
+                        },
+                        {
+                          "axis" : "vertical",
+                          "binding" : "net",
+                          "children" : [
+
+                          ],
+                          "columns" : 2,
+                          "dateFormat" : "",
+                          "decimals" : 0,
+                          "dedupeBy" : "",
+                          "id" : "4436A2C9-5115-4087-AC5F-85422B110250",
+                          "invert" : false,
+                          "kind" : "date",
+                          "linkURL" : "",
+                          "maxItems" : 5,
+                          "maximum" : 100,
+                          "prefix" : "",
+                          "sortBy" : "",
+                          "statusColors" : {
+
+                          },
+                          "style" : {
+                            "align" : "leading",
+                            "backgroundOpacity" : 1,
+                            "borderWidth" : 0,
+                            "cornerRadius" : 10,
+                            "design" : "standard",
+                            "fontSize" : 10,
+                            "hidden" : false,
+                            "padding" : 0,
+                            "spacing" : 8,
+                            "textColor" : "#8E8E93",
+                            "weight" : "regular"
+                          },
+                          "suffix" : "",
+                          "symbol" : "star.fill",
+                          "text" : "–"
+                        }
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "2F0C0FB0-7A05-4CD7-8E40-F69B3079A518",
+                      "invert" : false,
+                      "kind" : "container",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 13,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 1,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : ""
+                    },
+                    {
+                      "axis" : "vertical",
+                      "binding" : "status.abbrev",
+                      "children" : [
+
+                      ],
+                      "columns" : 2,
+                      "dateFormat" : "",
+                      "decimals" : 0,
+                      "dedupeBy" : "",
+                      "id" : "027F3942-A889-433A-803C-C951C835F7F2",
+                      "invert" : false,
+                      "kind" : "status",
+                      "linkURL" : "",
+                      "maxItems" : 5,
+                      "maximum" : 100,
+                      "prefix" : "",
+                      "sortBy" : "",
+                      "statusColors" : {
+                        "Failure" : "red",
+                        "Go" : "green",
+                        "Hold" : "orange",
+                        "In Flight" : "blue",
+                        "Partial Failure" : "orange",
+                        "Success" : "green",
+                        "TBC" : "yellow",
+                        "TBD" : "orange"
+                      },
+                      "style" : {
+                        "align" : "leading",
+                        "backgroundOpacity" : 1,
+                        "borderWidth" : 0,
+                        "cornerRadius" : 10,
+                        "design" : "standard",
+                        "fontSize" : 10,
+                        "hidden" : false,
+                        "padding" : 0,
+                        "spacing" : 8,
+                        "weight" : "regular"
+                      },
+                      "suffix" : "",
+                      "symbol" : "star.fill",
+                      "text" : "–"
+                    }
+                  ],
+                  "columns" : 2,
+                  "dateFormat" : "",
+                  "decimals" : 0,
+                  "dedupeBy" : "",
+                  "id" : "E35A9C41-FBB4-4FEC-BB83-9CD1B3BDB1D4",
+                  "invert" : false,
+                  "kind" : "container",
+                  "linkURL" : "",
+                  "maxItems" : 5,
+                  "maximum" : 100,
+                  "prefix" : "",
+                  "sortBy" : "",
+                  "statusColors" : {
+
+                  },
+                  "style" : {
+                    "align" : "leading",
+                    "background" : "#FFFFFF",
+                    "backgroundOpacity" : 0.05,
+                    "borderWidth" : 0,
+                    "cornerRadius" : 10,
+                    "design" : "standard",
+                    "fontSize" : 13,
+                    "hidden" : false,
+                    "padding" : 6,
+                    "spacing" : 10,
+                    "weight" : "regular"
+                  },
+                  "suffix" : "",
+                  "symbol" : "star.fill",
+                  "text" : ""
+                }
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "45E0953D-7859-4135-B1D9-34D5F17982FA",
+              "invert" : false,
+              "kind" : "list",
+              "linkURL" : "",
+              "maxItems" : 6,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 4,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "No upcoming launches"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "DA231D46-9341-4642-B27E-16582331608B",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 4,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "vertical",
+          "children" : [
+
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "0C27D9FA-EC04-4643-996D-3A8218C3B153",
+          "invert" : false,
+          "kind" : "divider",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        },
+        {
+          "axis" : "horizontal",
+          "children" : [
+            {
+              "axis" : "vertical",
+              "binding" : "results[0].pad.wiki_url",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "547F1A6C-8D8D-47F3-83C9-E0B101100C29",
+              "invert" : false,
+              "kind" : "button",
+              "linkURL" : "",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "accentColor" : "#0A84FF",
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "About the pad"
+            },
+            {
+              "axis" : "vertical",
+              "children" : [
+
+              ],
+              "columns" : 2,
+              "dateFormat" : "",
+              "decimals" : 0,
+              "dedupeBy" : "",
+              "id" : "56E55EF9-8DC9-4C7A-9ED1-130BB5AF639C",
+              "invert" : false,
+              "kind" : "button",
+              "linkURL" : "https:\/\/thespacedevs.com",
+              "maxItems" : 5,
+              "maximum" : 100,
+              "prefix" : "",
+              "sortBy" : "",
+              "statusColors" : {
+
+              },
+              "style" : {
+                "accentColor" : "#0A84FF",
+                "align" : "leading",
+                "backgroundOpacity" : 1,
+                "borderWidth" : 0,
+                "cornerRadius" : 10,
+                "design" : "standard",
+                "fontSize" : 13,
+                "hidden" : false,
+                "padding" : 0,
+                "spacing" : 8,
+                "weight" : "regular"
+              },
+              "suffix" : "",
+              "symbol" : "star.fill",
+              "text" : "The Space Devs"
+            }
+          ],
+          "columns" : 2,
+          "dateFormat" : "",
+          "decimals" : 0,
+          "dedupeBy" : "",
+          "id" : "04353AA2-EDC0-41DF-82FC-8AF0888AB33C",
+          "invert" : false,
+          "kind" : "container",
+          "linkURL" : "",
+          "maxItems" : 5,
+          "maximum" : 100,
+          "prefix" : "",
+          "sortBy" : "",
+          "statusColors" : {
+
+          },
+          "style" : {
+            "align" : "leading",
+            "backgroundOpacity" : 1,
+            "borderWidth" : 0,
+            "cornerRadius" : 10,
+            "design" : "standard",
+            "fontSize" : 13,
+            "hidden" : false,
+            "padding" : 0,
+            "spacing" : 8,
+            "weight" : "regular"
+          },
+          "suffix" : "",
+          "symbol" : "star.fill",
+          "text" : ""
+        }
+      ],
+      "columns" : 2,
+      "dateFormat" : "",
+      "decimals" : 0,
+      "dedupeBy" : "",
+      "id" : "5119BB4B-634E-4CE6-A556-EA30A832EEC0",
+      "invert" : false,
+      "kind" : "container",
+      "linkURL" : "",
+      "maxItems" : 5,
+      "maximum" : 100,
+      "prefix" : "",
+      "sortBy" : "",
+      "statusColors" : {
+
+      },
+      "style" : {
+        "align" : "leading",
+        "backgroundOpacity" : 1,
+        "borderWidth" : 0,
+        "cornerRadius" : 10,
+        "design" : "standard",
+        "fontSize" : 13,
+        "hidden" : false,
+        "padding" : 0,
+        "spacing" : 10,
+        "weight" : "regular"
+      },
+      "suffix" : "",
+      "symbol" : "star.fill",
+      "text" : ""
+    },
+    "summary" : "Upcoming launches (The Space Devs) with launch-hour weather (Open-Meteo)"
+  },
+  "stitchyExtensionPackage" : 1
+}

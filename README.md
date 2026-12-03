@@ -73,6 +73,13 @@ python3 -m unittest discover -s tools
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short: make your extension in Stitchy, export it, add a folder with your package and a `listing.json`, and open a pull request. CI validates it, a maintainer reviews it, and once merged it appears in the catalog.
 
+## Contact
+
+- General: [hello@heystitchy.app](mailto:hello@heystitchy.app)
+- Help with Stitchy or the Store: [support@heystitchy.app](mailto:support@heystitchy.app)
+- Security reports, including harmful extensions: [security@heystitchy.app](mailto:security@heystitchy.app)
+- Privacy questions: [privacy@heystitchy.app](mailto:privacy@heystitchy.app)
+
 ## License
 
 The Store's tools are GPL-3.0-or-later, like Stitchy. The license for submitted extensions is not decided yet; until it is, each extension stays its author's work, shared for use in Stitchy.

@@ -38,7 +38,7 @@ An update adds `packages/<new version>.stitchyext` and appends an entry to `vers
 
 To moderate, a maintainer changes `status` (and `statusReason`) in a pull request. Listings are never deleted, so their ids are never reused. For a security or legal problem, a maintainer may also delete the listing's packages, which is allowed only once the listing is `removed`.
 
-Report a problem extension by opening an issue, or privately through the security contact of the Stitchy repository.
+Report a problem extension by opening an issue, or privately by emailing [security@heystitchy.app](mailto:security@heystitchy.app).
 
 ## Branch protection (recommended)
 

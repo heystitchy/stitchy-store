@@ -1,6 +1,6 @@
 # Stitchy Store
 
-The community catalog of extensions for [Stitchy](https://github.com/kebabmario/stitchy), the Dynamic Island for macOS.
+The community catalog of extensions for [Stitchy](https://github.com/heystitchy/stitchy), the Dynamic Island for macOS.
 
 The Store is a plain GitHub repository. There is no server, database or build system: listings are JSON files, packages are the same `.stitchyext` files Stitchy exports, and a small Python script (standard library only) validates submissions and builds `catalog.json`. Stitchy reads that one file to show, install and update extensions.
 
